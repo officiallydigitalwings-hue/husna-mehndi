@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mehndi-deep: #263D2C;
+  --color-mehndi-dark: #18291F;
+  --color-mehndi-ivory: #FAF6EE;
+  --color-mehndi-cream: #F1E8D9;
+  --color-mehndi-gold: #B69A65;
+  --color-mehndi-gold-light: #D8C294;
+  --color-mehndi-gold-dark: #8F7546;
+  --color-mehndi-terracotta: #A65E43;
+  --color-mehndi-beige: #E8DCCB;
+  --color-mehndi-text: #292821;
+  --color-mehndi-muted: #686458;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6EE;
+    color: #292821;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF6EE;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B69A65;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8F7546;
+  }
+}
+
+/* Subtle decorative textures */
+.bg-jali-pattern {
+  background-image: radial-gradient(#B69A65 0.75px, transparent 0.75px), radial-gradient(#B69A65 0.75px, #FAF6EE 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  opacity: 0.25;
+}
+
+.bg-jali-dark {
+  background-image: radial-gradient(#B69A65 0.75px, transparent 0.75px);
+  background-size: 28px 28px;
+  opacity: 0.15;
+}
+
+/* Henna floral border accent */
+.border-gold-accent {
+  border-color: rgba(182, 154, 101, 0.4);
+}
+
+/* Glassmorphism restrained */
+.glass-panel-light {
+  background: rgba(250, 246, 238, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(182, 154, 101, 0.25);
+}
+
+.glass-panel-dark {
+  background: rgba(24, 41, 31, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(182, 154, 101, 0.2);
+}
+
+/* Typography utilities */
+.font-editorial-heading {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.font-editorial-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
